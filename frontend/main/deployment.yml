@@ -16,7 +16,7 @@ spec:
     spec:
       containers:
       - name: main-frontend
-        image: 056335297023.dkr.ecr.us-west-2.amazonaws.com/shopping-site-main:f5a0f9e508a85e41adaba94d7faccd9ac10adccb
+        image: 215726090298.dkr.ecr.us-west-2.amazonaws.com/shopping-site-main:8e7c39e59acf60ec24ac0e2e0ec83eeaefe5ff19
         ports:
         - containerPort: 80
 ---
