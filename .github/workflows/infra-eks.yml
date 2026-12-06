@@ -55,8 +55,9 @@ jobs:
             echo "Bucket does not exist. Creating..."
 
             aws s3api create-bucket \
-              --bucket "$BUCKET_NAME" \
-              --region "$AWS_REGION" \
+                --bucket "$BUCKET_NAME" \
+                --region "$AWS_REGION" \
+                --create-bucket-configuration LocationConstraint="$AWS_REGION"
   
 
             echo "Bucket created successfully."
