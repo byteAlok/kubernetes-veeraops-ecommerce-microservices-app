@@ -169,9 +169,9 @@ resource "aws_security_group" "allow_all" {
 # IAM ROLE - CLUSTER
 ############################
 
-resource "aws_iam_role" "eks-cluster_role" {
+resource "aws_iam_role" "cluster_role" {
 
-  name = "eks-cluster-role"
+  name = "alok-eks-cluster-role"
 
   assume_role_policy = jsonencode({
     Version = "2012-10-17"
@@ -187,7 +187,7 @@ resource "aws_iam_role" "eks-cluster_role" {
 
 resource "aws_iam_role_policy_attachment" "cluster_policy" {
 
-  role       = aws_iam_role.eks-cluster_role.name
+  role       = aws_iam_role.cluster_role.name
   policy_arn = "arn:aws:iam::aws:policy/AmazonEKSClusterPolicy"
 }
 
@@ -195,9 +195,9 @@ resource "aws_iam_role_policy_attachment" "cluster_policy" {
 # IAM ROLE - NODE GROUP
 ############################
 
-resource "aws_iam_role" "eks-worker_role" {
+resource "aws_iam_role" "worker_role" {
 
-  name = "eks-worker-role"
+  name = "alok-eks-worker-role"
 
   assume_role_policy = jsonencode({
     Version = "2012-10-17"
@@ -213,19 +213,19 @@ resource "aws_iam_role" "eks-worker_role" {
 
 resource "aws_iam_role_policy_attachment" "worker_node" {
 
-  role       = aws_iam_role.eks-worker_role.name
+  role       = aws_iam_role.worker_role.name
   policy_arn = "arn:aws:iam::aws:policy/AmazonEKSWorkerNodePolicy"
 }
 
 resource "aws_iam_role_policy_attachment" "cni" {
 
-  role       = aws_iam_role.eks-worker_role.name
+  role       = aws_iam_role.worker_role.name
   policy_arn = "arn:aws:iam::aws:policy/AmazonEKS_CNI_Policy"
 }
 
 resource "aws_iam_role_policy_attachment" "ecr" {
 
-  role       = aws_iam_role.eks-worker_role.name
+  role       = aws_iam_role.worker_role.name
   policy_arn = "arn:aws:iam::aws:policy/AmazonEC2ContainerRegistryReadOnly"
 }
 
@@ -379,9 +379,9 @@ resource "aws_eks_addon" "pod_identity" {
 }
 
 
-resource "aws_iam_role" "ebs_csi_role_1" {
+resource "aws_iam_role" "ebs_csi_role" {
 
-  name = "AmazonEKS_EBS_CSI_DriverRole"
+  name = "AwsEKS_EBS_CSI_DriverRole"
 
   assume_role_policy = jsonencode({
     Version = "2012-10-17"
@@ -400,7 +400,7 @@ resource "aws_iam_role" "ebs_csi_role_1" {
 
 resource "aws_iam_role_policy_attachment" "ebs_csi_policy" {
 
-  role       = aws_iam_role.ebs_csi_role_1.name
+  role       = aws_iam_role.ebs_csi_role.name
   policy_arn = "arn:aws:iam::aws:policy/service-role/AmazonEBSCSIDriverPolicy"
 }
 
@@ -409,7 +409,7 @@ resource "aws_eks_pod_identity_association" "ebs_csi" {
   namespace       = "kube-system"
   service_account = "ebs-csi-controller-sa"
 
-  role_arn = aws_iam_role.ebs_csi_role_1.arn
+  role_arn = aws_iam_role.ebs_csi_role.arn
 
   depends_on = [
     aws_iam_role_policy_attachment.ebs_csi_policy
