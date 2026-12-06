@@ -263,7 +263,7 @@ resource "aws_eks_node_group" "node_group" {
   cluster_name    = aws_eks_cluster.eks.name
   node_group_name = "eks-node-group"
 
-  node_role_arn = aws_iam_role.eks-worker_role.arn
+  node_role_arn = aws_iam_role.worker_role.arn
   version       = var.cluster_version
 
   subnet_ids = [
